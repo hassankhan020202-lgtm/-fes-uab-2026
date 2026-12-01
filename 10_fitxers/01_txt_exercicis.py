@@ -41,7 +41,13 @@ def llegir_missatge(ruta):
 
 contingut_registre = "20.0\n\n21.5\n   \n"
 
-
+def comptar_lectures(ruta):
+    comptador=0
+    with open(ruta, "r", encoding="utf-8") as fitxer:
+        for linia in fitxer:
+            if linia.strip():
+                comptador +=1
+    return comptador
 
 
 
@@ -51,7 +57,25 @@ contingut_registre = "20.0\n\n21.5\n   \n"
 # El contracte d'aquest exercici només inclou decimals finits o text invàlid.
 # Entrada, "20.0\nerror\n\n22.0\n". Sortida, [20.0, 22.0].
 # Cas límit, totes les línies invàlides o buides han de retornar [].
+
 contingut_amb_error = "20.0\nerror\n\n22.0\n"
+
+def llegir_valides(ruta):
+    valides=[]
+    with open(ruta, "r", encoding="utf-8") as fitxer:
+        for linia in fitxer:
+            if not linia.strip():
+                continue
+            try:
+                valor=float(linia)
+            except ValueError:
+                continue
+            else:
+                valides.append(valor)
+    return valides
+
+
+
 
 # Exercici 4 - Repte opcional - Registre acumulatiu
 # Implementa afegir_esdeveniment(ruta, missatge) amb mode a.
@@ -60,7 +84,12 @@ contingut_amb_error = "20.0\nerror\n\n22.0\n"
 # Amb un fitxer inicialment absent i les crides amb "Inici" i "Aturada",
 # la lectura completa ha de donar "Inici\nAturada\n".
 # Repetir "Inici" ha d'afegir una tercera línia, conservant les dues anteriors.
+
 esdeveniments = ["Inici", "Aturada"]
+
+def afegir_esdeveniment(ruta, missatge):
+    with open(ruta, "a", encoding="utf-8") as fitxer:
+        fitxer.write(missatge + "\n")
 
 # Exercici 5 - Intermedi - Filtrar temperatures
 # Implementa filtrar_temperatures(ruta_origen, ruta_desti, llindar).
@@ -69,8 +98,19 @@ esdeveniments = ["Inici", "Aturada"]
 # Entrada, "18.5\n25.7\n27.3\n20.5\n" i llindar 25.0.
 # La lectura del fitxer de destí ha de donar [25.7, 27.3].
 # Si cap temperatura supera el llindar, el fitxer de destí ha d'existir buit.
+
 temperatures_per_filtrar = "18.5\n25.7\n27.3\n20.5\n"
 llindar_temperatures = 25.0
+
+def filtrar_temperatures(ruta_origen, ruta_desti, llindar):
+    with open(ruta_origen, "r", encoding="utf-8") as origen:
+        with open(ruta_desti, "w", encoding="utf-8") as desti:
+            for linia in origen:
+                temperatura = float(linia)
+
+                if temperatura >= llindar:
+                    desti.write(f"{temperatura:.1f}\n")
+
 
 # Exercici 6 - Intermedi - Crear un resum d'un fitxer
 # Implementa crear_resum(ruta_origen, ruta_resum).
@@ -79,3 +119,30 @@ llindar_temperatures = 25.0
 # Entrada, "18.5\n25.7\n27.3\n20.5\n". Arrodoneix la mitjana a un decimal.
 # El fitxer buit ha de produir només:
 # "Nombre de lectures: 0\nNo hi ha dades per resumir.\n"
+
+def crear_resum(ruta_origen, ruta_resum):
+    with open(ruta_origen, "r", encoding="utf-8") as fitxer:
+        temperatures = [float(linia) for linia in fitxer if linia.strip()]
+
+    with open(ruta_resum, "w", encoding="utf-8") as resum:
+        if not temperatures:
+            resum.write("Nombre de lectures: 0\n")
+            resum.write("No hi ha dades per resumir.\n")
+        else:   #calcula nombre, minim, maxim i mitjana
+            nombre= len(temperatures)
+            minima= min(temperatures)
+            maxima = max(temperatures)
+            mitjana = sum(temperatures) / nombre
+
+            #escriu resum amb format demanat
+            resum.write(f"Nombre de lectures: {nombre}\n")
+            resum.write(f"Mínima: {minima:.1f} °C\n")
+            resum.write(f"Màxima: {maxima:.1f} °C\n")
+            resum.write(f"Mitjana: {mitjana:.1f} °C\n")
+
+
+
+#proves dels exercicis
+
+
+
