@@ -133,8 +133,6 @@ def filtrar_temperatures(textos):
     return valides, rebutjades
 
 
-
-
 print(filtrar_temperatures(textos))
 print(filtrar_temperatures([]))
 print(filtrar_temperatures(["nan","inf"]))
