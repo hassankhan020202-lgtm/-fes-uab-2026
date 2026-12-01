@@ -144,5 +144,54 @@ def crear_resum(ruta_origen, ruta_resum):
 
 #proves dels exercicis
 
+with TemporaryDirectory() as carpeta:
+    carpeta = Path(carpeta)
 
+    # Exercici 1
+    ruta_missatge = carpeta / "missatge.txt"
+    desar_missatge(ruta_missatge, missatge_inicial)
+    assert llegir_missatge(ruta_missatge) == missatge_inicial
+    desar_missatge(ruta_missatge, "")
+    assert llegir_missatge(ruta_missatge) == ""
+
+    # Exercici 2
+    ruta_registre = carpeta / "registre.txt"
+    ruta_registre.write_text(contingut_registre, encoding="utf-8")
+    assert comptar_lectures(ruta_registre) == 2
+    ruta_buit = carpeta / "buit.txt"
+    ruta_buit.write_text("", encoding="utf-8")
+    assert comptar_lectures(ruta_buit) == 0
+
+    # Exercici 3
+    ruta_errors = carpeta / "errors.txt"
+    ruta_errors.write_text(contingut_amb_error, encoding="utf-8")
+    assert llegir_valides(ruta_errors) == [20.0, 22.0]
+    ruta_invalides = carpeta / "invalides.txt"
+    ruta_invalides.write_text("error\n\nabc\n", encoding="utf-8")
+    assert llegir_valides(ruta_invalides) == []
+
+    # Exercici 4
+    ruta_esdeveniments = carpeta / "esdeveniments.txt"
+    for esdeveniment in esdeveniments:
+        afegir_esdeveniment(ruta_esdeveniments, esdeveniment)
+    assert llegir_missatge(ruta_esdeveniments) == "Inici\nAturada\n"
+    afegir_esdeveniment(ruta_esdeveniments, "Inici")
+    assert llegir_missatge(ruta_esdeveniments) == "Inici\nAturada\nInici\n"
+
+    # Exercici 5
+    ruta_temperatures = carpeta / "temperatures.txt"
+    ruta_filtrades = carpeta / "filtrades.txt"
+    ruta_temperatures.write_text(temperatures_per_filtrar, encoding="utf-8")
+    filtrar_temperatures(ruta_temperatures, ruta_filtrades, llindar_temperatures)
+    assert llegir_valides(ruta_filtrades) == [25.7, 27.3]
+    filtrar_temperatures(ruta_temperatures, ruta_filtrades, 30.0)
+    assert llegir_missatge(ruta_filtrades) == ""
+
+    # Exercici 6
+    ruta_resum = carpeta / "resum.txt"
+    crear_resum(ruta_temperatures, ruta_resum)
+    resultat_esperat = "Nombre de lectures: 4\nMínima: 18.5 °C\nMàxima: 27.3 °C\nMitjana: 23.0 °C\n"
+    assert llegir_missatge(ruta_resum) == resultat_esperat
+    crear_resum(ruta_buit, ruta_resum)
+    assert llegir_missatge(ruta_resum) == "Nombre de lectures: 0\nNo hi ha dades per resumir.\n"
 
