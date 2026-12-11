@@ -3,12 +3,30 @@
 # Fes servir json i fitxers temporals amb codificació UTF-8.
 ###
 
+
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+
 # Exercici 1 - Bàsic - Configuració d'un dispositiu
 # Implementa desar_configuracio(ruta, configuracio) i llegir_configuracio(ruta)
 # amb json.dump i json.load. Fes servir ensure_ascii=False per als accents.
 # El diccionari següent s'ha de recuperar igual, incloent-hi True com a bool.
 # Cas límit, {} es recupera com {}.
 configuracio = {"dispositiu": "Estació UAB", "actiu": True, "periode_s": 5}
+
+def desar_configuracio(ruta, configuracio):
+    # guarda el diccionari en JSON.
+    with open(ruta, "w", encoding="utf-8") as fitxer:
+        json.dump(configuracio, fitxer, ensure_ascii=False)
+
+
+def llegir_configuracio(ruta):
+    # recupera les dades del fitxer JSON.
+    with open(ruta, "r", encoding="utf-8") as fitxer:
+        return json.load(fitxer)
+
 
 # Exercici 2 - Bàsic - Mitjana d'un històric
 # Implementa mitjana_historic(ruta). El JSON conté una llista de diccionaris
@@ -20,6 +38,21 @@ historic = [
     {"sensor": "T1", "valor": 22.0, "unitat": "°C"},
 ]
 
+def mitjana_historic(ruta):
+    # llegeix les lectures del fitxer JSON.
+    with open(ruta, "r", encoding="utf-8") as fitxer:
+        lectures = json.load(fitxer)
+
+    # si la llista esta buida, retorna None.
+    if not lectures:
+        return None
+
+
+    # calcula la mitjana
+    suma = sum(lectura["valor"] for lectura in lectures)
+    return suma / len(lectures)
+
+
 # Exercici 3 - Intermedi - Detectar JSON malmès
 # Implementa carregar_o_informar(ruta). Retorna les dades si json.load té èxit.
 # Si el fitxer falta, imprimeix "Fitxer absent" i retorna None.
@@ -27,6 +60,9 @@ historic = [
 # Casos de prova, fitxer absent, text '{"actiu":' i text '{"actiu": true}'.
 # L'últim cas retorna {"actiu": True}. Un JSON null retorna None sense avís.
 text_incomplet = '{"actiu":'
+
+
+
 
 # Exercici 4 - Repte opcional - Històric de sensors
 # Implementa afegir_lectura(ruta, lectura). Si el fitxer falta, parteix de [].
@@ -40,3 +76,7 @@ lectures_noves = [
     {"sensor": "H1", "valor": 45.0, "unitat": "%"},
     {"sensor": "H1", "valor": 46.0, "unitat": "%"},
 ]
+
+
+
+
