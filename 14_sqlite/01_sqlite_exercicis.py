@@ -129,6 +129,7 @@ def main():
         except sqlite3.IntegrityError:
             print("Lot rebutjat per error")
 
+
         print("Les dades s'han conservat:", consultar_tot(ruta_lots) == abans)
 
         # Comprovació del lot invàlid sobre una base buida
