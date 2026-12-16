@@ -106,19 +106,19 @@ def afegir_lectura(ruta, lectura):
 
 
 
-# Tots els fitxers es creen dins d'una carpeta temporal.
+# Tots els fitxers es creen dins una carpeta temporal.
 
 with TemporaryDirectory() as carpeta:
     carpeta = Path(carpeta)
 
-    # Exercici 1
+    # exercici 1
     ruta_configuracio = carpeta / "configuracio.json"
     desar_configuracio(ruta_configuracio, configuracio)
     assert llegir_configuracio(ruta_configuracio) == configuracio
     desar_configuracio(ruta_configuracio, {})
     assert llegir_configuracio(ruta_configuracio) == {}
 
-    # Exercici 2
+    # exercici 2
     ruta_historic = carpeta / "historic.json"
     with open(ruta_historic, "w", encoding="utf-8") as fitxer:
         json.dump(historic, fitxer, ensure_ascii=False)
@@ -128,7 +128,7 @@ with TemporaryDirectory() as carpeta:
         json.dump([], fitxer)
     assert mitjana_historic(ruta_historic) is None
 
-    # Exercici 3
+    # exercici 3
     ruta_absent = carpeta / "absent.json"
     assert carregar_o_informar(ruta_absent) is None
 
@@ -144,7 +144,7 @@ with TemporaryDirectory() as carpeta:
     ruta_null.write_text("null", encoding="utf-8")
     assert carregar_o_informar(ruta_null) is None
 
-    # Exercici 4
+    # exercici 4
     ruta_lectures = carpeta / "lectures.json"
     afegir_lectura(ruta_lectures, lectures_noves[0])
     afegir_lectura(ruta_lectures, lectures_noves[1])
